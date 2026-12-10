@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand"><span class="radar-dot" aria-hidden="true"></span><span class="brand-name">TOKEN&nbsp;RADAR</span></div>
+    <p class="masthead-meta" id="snapshot-meta">Sealed snapshot</p>
+  </div>
+</header>
+<main class="shell">
+  <section class="intro">
+    <h1>Which protocol launches the next token worth farming?</h1>
+    <p class="lede">Every protocol the snapshot tracks that still records no token, ranked by what its
+    launch would be worth. The price comes from the market itself: the median market-cap / TVL
+    of the live tokens in the same category. Pick a row to see its whole equation and its farm plan.</p>
+  </section>
+  <section class="stats" id="stats" aria-label="Snapshot facts"></section>
+  <nav class="tabs" id="tabs" aria-label="Views">
+    <button type="button" data-tab="board" aria-pressed="true">Board</button>
+    <button type="button" data-tab="live" aria-pressed="false">Live tokens</button>
+    <button type="button" data-tab="method" aria-pressed="false">Method &amp; sandbox</button>
+  </nav>
+  <section class="controls" id="controls">
+    <label class="field">Search<input id="q" type="search" placeholder="Name or slug…" autocomplete="off"></label>
+    <label class="field">Category<select id="cat"><option value="">All categories</option></select></label>
+    <label class="field">Chain<select id="chain"><option value="">All chains</option></select></label>
+    <label class="field">Sort by<select id="sort">
+      <option value="implied">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="growth">7-day change</option>
+      <option value="age">Newest first</option>
+    </select></label>
+    <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+    <p class="count" id="count" role="status"></p>
+  </section>
+  <section class="detail" id="detail" hidden></section>
+  <section class="panel" id="panel"></section>
+  <section class="method" id="method" hidden></section>
+  <footer class="foot">
+    <p>Model radar-2. Data: a sealed snapshot of every protocol DefiLlama tracks, fetched
+    2026-11-14. Implied values are a model's estimate from public TVL and live-token
+    comparables, not a price and not financial advice. A farm plan never asks you to pay
+    to claim, and no token here is promised to launch.</p>
+  </footer>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
