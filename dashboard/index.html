@@ -16,9 +16,11 @@
 <main class="shell">
   <section class="intro">
     <h1>Which protocol launches the next token worth farming?</h1>
-    <p class="lede">Every protocol the snapshot tracks that still records no token, ranked by what its
-    launch would be worth. The price comes from the market itself: the median market-cap / TVL
-    of the live tokens in the same category. Pick a row to see its whole equation and its farm plan.</p>
+    <p class="lede">Every protocol in the snapshot that records no token and is not a wrapped,
+    staked or bridged product of one that trades — all of them, at any size — ranked by what
+    its launch would be worth. The price comes from the market itself: the median market-cap /
+    TVL of the live tokens in the same category, shrunk toward the global median when the
+    category is thin. Pick a row to see its whole equation, its value range and its farm plan.</p>
   </section>
   <section class="stats" id="stats" aria-label="Snapshot facts"></section>
   <nav class="tabs" id="tabs" aria-label="Views">
@@ -32,18 +34,27 @@
     <label class="field">Chain<select id="chain"><option value="">All chains</option></select></label>
     <label class="field">Sort by<select id="sort">
       <option value="implied">Implied value</option>
+      <option value="signal">Signal score</option>
+      <option value="efficiency">Value per farm $</option>
       <option value="tvl">TVL</option>
       <option value="growth">7-day change</option>
       <option value="age">Newest first</option>
     </select></label>
+    <label class="field">Min TVL<select id="mintvl">
+      <option value="0">Any size</option>
+      <option value="10000000">$10M+</option>
+      <option value="50000000">$50M+ (watchlist floor)</option>
+      <option value="250000000">$250M+</option>
+    </select></label>
     <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+    <label class="check"><input id="growing" type="checkbox"> Growing 7d</label>
     <p class="count" id="count" role="status"></p>
   </section>
   <section class="detail" id="detail" hidden></section>
   <section class="panel" id="panel"></section>
   <section class="method" id="method" hidden></section>
   <footer class="foot">
-    <p>Model radar-2. Data: a sealed snapshot of every protocol DefiLlama tracks, fetched
+    <p>Model radar-3. Data: a sealed snapshot of every protocol DefiLlama tracks, fetched
     2026-11-14. Implied values are a model's estimate from public TVL and live-token
     comparables, not a price and not financial advice. A farm plan never asks you to pay
     to claim, and no token here is promised to launch.</p>
